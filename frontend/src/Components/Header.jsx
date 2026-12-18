@@ -11,7 +11,6 @@ return <span
 
     return(
         <div>
-
         <h1>Calculat<ColorText>o</ColorText>r</h1>
         </div>
     )

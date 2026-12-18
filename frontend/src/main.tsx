@@ -13,7 +13,6 @@ import Graph from './Components/GraphPage.jsx'
 
 function Main(){
 return(
-
     <React.Fragment>
         <Header/>
         <nav>
@@ -28,8 +27,6 @@ return(
         </Routes>
        <Footer/>
     </React.Fragment>
-
-
 )
 }
 

@@ -11,7 +11,7 @@ import base64
 #lines 12-18 are dependencies and necessary components for using C functions
 import ctypes
 import os
-lib = ctypes.CDLL(os.path.abspath("calculator.dll"))
+lib = ctypes.CDLL(os.path.abspath("calculator.so"))
 lib.calculate.argtypes = [ctypes.c_char_p]
 lib.calculate.restype = ctypes.c_void_p
 lib.free_result.argtypes = [ctypes.c_void_p]

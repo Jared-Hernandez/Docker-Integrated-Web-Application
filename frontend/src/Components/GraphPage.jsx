@@ -28,7 +28,7 @@ return <span
 
 
 useEffect(() => {
-  fetch("http://127.0.0.1:8000/graph", {
+  fetch("http://localhost:8000/graph", {
   method: "POST",
   headers: {"Content-Type": "application/json"},
   body: JSON.stringify({

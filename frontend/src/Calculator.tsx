@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import './App.css'
 import { StrictMode } from 'react'
-import React from 'react'
+//import React from 'react'
 import { useEffect } from 'react'
-import Main from './main'
+//import Main from './main'
 
 
 
@@ -68,12 +68,12 @@ function Calculator(){
     const [limitNotification, setLimitNotification] = useState(false);
     const [operatorLimit, setoperatorLimit] = useState(false);
     const [parEqual, setParEqual] = useState(true) //Make sure '(' and ')' and equal prior to solving the equation
-    const [answer, setAnswer] = useState("")
+    //const [answer, setAnswer] = useState("")
     
 
   useEffect(() => {
   if (problem.at(-1) === "=") {
-    fetch("http://127.0.0.1:8000/calculator", {
+    fetch("http://localhost:8000/calculator", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ problem })
@@ -87,7 +87,7 @@ function Calculator(){
 
 
   
-  const ColorText = ({children}) => { //for using color on letters, used on the o in calculat"o"r
+  const ColorText = ({children} : {children: React.ReactNode}) => { //for using color on letters, used on the o in calculat"o"r
   return <span
     style = {{color:'dodgerblue'}}>{children}</span>
   }
@@ -118,10 +118,10 @@ function Calculator(){
           setProblem((problem) => (problem + "("))
         }
         if(problem.at(-1) === "."){
-          setDisable((Enable) => false)
+          setDisable( false)
           setProblem((problem) => (problem.slice(0,-2)) + "*(")
         }
-        {setParEqual((parEqual) => true)}
+        {setParEqual( true)}
         }}>
         {"("}
       </button>{/*adds an open parenthesis*/}
@@ -132,10 +132,10 @@ function Calculator(){
         problem.at(-1) === "*" || problem.at(-1) === "/" ||
         problem.at(-1) === "+")? setProblem((problem) => (problem.slice(0,-1)) + ")" ):setProblem((problem) => (problem + ")"))  
         if(problem.at(-1) === "."){
-          setDisable((Enable) => false)
+          setDisable(false)
           setProblem((problem) => (problem.slice(0,-2)) + ")")
         }
-        {setParEqual((parEqual) => true)}
+        {setParEqual(true)}
         }}>
         {")"}
         </button>{/*adds a closing parenthesis*/}
@@ -143,20 +143,20 @@ function Calculator(){
 
       <button onClick={() => {
         if(problem.at(-1) === "."){
-        setDisable((Enable) => false)
+        setDisable( false)
         }
         {setProblem((problem) => (problem = problem.slice(0,-1)))}
-        {setParEqual((parEqual) => true)}
+        {setParEqual(true)}
         }}>
         {"c"}
       </button> {/*deletes the latest addition to value*/}
 
 
       <button onClick={() => { 
-        setProblem((problem) => problem = "")
-        setDisable((Enable) => false)
-        setShowNotification((showNotification) => false)
-        setParEqual((perEqual) => true)
+        setProblem( "")
+        setDisable(false)
+        setShowNotification(false)
+        setParEqual( true)
         }}>
         {"ac"}
         </button> {/*resets everything*/}
@@ -187,12 +187,12 @@ function Calculator(){
          {if(problem.length === 0 || problem.at(-1) === "(" ||
             problem.at(-1) === "." ){ 
 
-              setShowNotification((showNotification) => true)
+              setShowNotification(true)
             }
           else if (problem.at(-1) === "-" ||
             problem.at(-1) === "*" || problem.at(-1) === "/" ||
             problem.at(-1) === "+"){ 
-              setShowNotification((showNotification) => false)
+              setShowNotification(false)
               if(problem.at(-2) != "("){
               {setProblem((problem) => (problem.slice(0,-1) + "*"))}
             }
@@ -200,7 +200,7 @@ function Calculator(){
             
           else{setProblem((problem) => problem + "/")}
           
-          {setDisable((Enable) => false)}
+          {setDisable(false)}
          }}>
           /
         </button>
@@ -227,12 +227,12 @@ function Calculator(){
            {if(problem.length === 0 || problem.at(-1) === "(" ||
             problem.at(-1) === "."){ 
 
-              setShowNotification((showNotification) => true)
+              setShowNotification(true)
             }
           else if (problem.at(-1) === "-" || problem.at(-1) ==="("||
             problem.at(-1) === "*" || problem.at(-1) === "/" ||
             problem.at(-1) === "+"){
-            setShowNotification((showNotification) => false)
+            setShowNotification(false)
             if(problem.at(-2) != "("){
               {setProblem((problem) => (problem.slice(0,-1) + "*"))}
             }
@@ -240,7 +240,7 @@ function Calculator(){
             }
           else{setProblem((problem) => problem + "*")}
           
-          {setDisable((Enable) => false)}  
+          {setDisable(false)}  
           
 
          }}>
@@ -269,20 +269,20 @@ function Calculator(){
          {
           if(
             problem.at(-1) === "." ) {
-             setShowNotification((showNotification) => true)
+             setShowNotification(true)
             }
             else if(problem.at(-1) === "-" ||
             problem.at(-1) === "*" || problem.at(-1) === "/" ||
             problem.at(-1) === "+"){
               setProblem((problem) => (problem + "(-"))
-              setShowNotification((showNotification ) => false)
+              setShowNotification(false)
           } 
           else{setProblem((problem) => problem + "-")}
-              setShowNotification((showNotification ) => false)
+              setShowNotification(false)
 
     
          
-          {setDisable((Enable) => false)}
+          {setDisable(false)}
         }}>
           -
         </button>
@@ -300,7 +300,7 @@ function Calculator(){
           
           else{setProblem((problem) => problem + ".") }
           
-           {setDisable((Enable) => true)}  
+           {setDisable(true)}  
            
            }}>
             .
@@ -311,26 +311,26 @@ function Calculator(){
           if(validparenthesis(problem) === true)
           {
             if(underDigitLimit(problem) == false){
-              setLimitNotification((limitNotification) => true)
+              setLimitNotification(true)
             }
             else if(underOperatorLimit(problem) == false){
-              setoperatorLimit((operatorLimit) => true)
+              setoperatorLimit(true)
             }
             else if((problem.at(-1) === "+" || problem.at(-1) === "-" ||
             problem.at(-1) === "*" || problem.at(-1) === "/")){
-              setShowNotification((showNotification) => true)
+              setShowNotification(true)
             }
             else{
               
-              setDisable((Enable) => false)
-              setShowNotification((showNotification) => false)
-              setParEqual((parEqual) => true)
+              setDisable(false)
+              setShowNotification(false)
+              setParEqual(true)
               setProblem((problem) => problem + "=")
 
             }
           }
           else{
-            setParEqual((parEqual) => false)
+            setParEqual(false)
           }
               
         }}>
@@ -341,7 +341,7 @@ function Calculator(){
          {if(problem.length === 0 || problem.at(-1) === "(" ||
             problem.at(-1) === "."){ 
 
-              setShowNotification((showNotification) => true)
+              setShowNotification(true)
             }
           else if (problem.at(-1) === "-" ||
             problem.at(-1) === "*" || problem.at(-1) === "/" ||
@@ -350,11 +350,11 @@ function Calculator(){
               if(problem.at(-2) != "("){
               {setProblem((problem) => (problem.slice(0,-1) + "*"))}
             }
-            setShowNotification((showNotification) => false)
+            setShowNotification(false)
             }
           else{setProblem((problem) => problem + "+")}
           
-          {setDisable((Enable) => false)}  
+          {setDisable(false)}  
          
 
          }}>
